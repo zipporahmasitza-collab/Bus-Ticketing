@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cancel Booking | SwiftRide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6fb;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.card{
+background:#fff;
+width:500px;
+max-width:100%;
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.card i{
+font-size:70px;
+color:#dc3545;
+margin-bottom:20px;
+}
+
+.card h2{
+color:#dc3545;
+margin-bottom:15px;
+}
+
+.card p{
+font-size:17px;
+color:#555;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+transition:.3s;
+}
+
+.confirm{
+background:#dc3545;
+color:white;
+}
+
+.confirm:hover{
+background:#bb2d3b;
+}
+
+.back{
+background:#0B5ED7;
+color:white;
+}
+
+.back:hover{
+background:#084298;
+}
+
+@media(max-width:500px){
+
+.buttons{
+flex-direction:column;
+}
+
+.btn{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<h2>Cancel Booking</h2>
+
+<p>
+
+Are you sure you want to cancel this booking?
+
+This action cannot be undone.
+
+</p>
+
+<div class="buttons">
+
+<button class="btn confirm" id="cancelBooking">
+
+Yes, Cancel Booking
+
+</button>
+
+<a href="bookings.html" class="btn back">
+
+No, Go Back
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("cancelBooking").addEventListener("click",function(){
+
+let booking = JSON.parse(localStorage.getItem("paymentDetails"));
+
+if(booking){
+
+booking.status = "Cancelled";
+
+localStorage.setItem("paymentDetails",JSON.stringify(booking));
+
+alert("Your booking has been cancelled successfully.");
+
+window.location.href = "bookings.html";
+
+}else{
+
+alert("No booking found.");
+
+window.location.href = "dashboard.html";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

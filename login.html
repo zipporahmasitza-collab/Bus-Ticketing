@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - SwiftRide Bus Booking</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:linear-gradient(rgba(11,94,215,.85),rgba(11,94,215,.85)),
+url("images/login-bg.jpg") center/cover;
+}
+
+.container{
+width:400px;
+max-width:90%;
+background:#fff;
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.logo{
+text-align:center;
+font-size:35px;
+color:#0B5ED7;
+margin-bottom:15px;
+}
+
+.container h2{
+text-align:center;
+margin-bottom:25px;
+color:#333;
+}
+
+.input-box{
+position:relative;
+margin-bottom:20px;
+}
+
+.input-box input{
+width:100%;
+padding:14px 45px 14px 15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+outline:none;
+}
+
+.input-box i{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+color:#777;
+cursor:pointer;
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.options a{
+text-decoration:none;
+color:#0B5ED7;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#0B5ED7;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#084298;
+}
+
+.register{
+text-align:center;
+margin-top:20px;
+}
+
+.register a{
+color:#0B5ED7;
+text-decoration:none;
+font-weight:600;
+}
+
+@media(max-width:500px){
+
+.container{
+padding:25px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<i class="fa-solid fa-bus"></i>
+</div>
+
+<h2>User Login</h2>
+
+<form id="loginForm">
+
+<div class="input-box">
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+required>
+<i class="fa-solid fa-envelope"></i>
+</div>
+
+<div class="input-box">
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<i
+class="fa-solid fa-eye"
+id="togglePassword"></i>
+
+</div>
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+Remember Me
+
+</label>
+
+<a href="#">Forgot Password?</a>
+
+</div>
+<button type="Submit">
+Login
+</button>
+</form>
+
+<div class="register">
+
+Don't have an account?
+
+<a href="register.html">
+
+Register Here
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const password=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+
+toggle.onclick=function(){
+
+if(password.type==="password"){
+
+password.type="text";
+
+toggle.classList.remove("fa-eye");
+
+toggle.classList.add("fa-eye-slash");
+
+}else{
+
+password.type="password";
+
+toggle.classList.remove("fa-eye-slash");
+
+toggle.classList.add("fa-eye");
+
+}
+
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user && email === user.email && password === user.password) {
+
+        alert("Login Successful!");
+
+        window.location.href = "dashboard.html";
+
+    } else {
+
+        alert("Invalid Email or Password.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

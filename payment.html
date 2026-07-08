@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment | SwiftRide Bus Booking</title>
+
+<!-- Google Fonts -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+}
+
+/* Header */
+
+header{
+    background:#0B5ED7;
+    color:#fff;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    font-size:28px;
+}
+
+header a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Main Container */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+/* Payment Card */
+
+.payment-card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.payment-card h2{
+    color:#0B5ED7;
+    margin-bottom:25px;
+}
+
+/* Input Fields */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+/* Summary */
+
+.summary{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+    height:fit-content;
+}
+
+.summary h2{
+    color:#0B5ED7;
+    margin-bottom:20px;
+}
+
+.summary p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.summary span{
+    color:#0B5ED7;
+    font-weight:bold;
+}
+
+/* Button */
+
+.pay-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#FFC107;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:20px;
+}
+
+.pay-btn:hover{
+    background:#0B5ED7;
+    color:#fff;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>
+
+<i class="fa-solid fa-credit-card"></i>
+
+Payment
+
+</h2>
+
+<a href="seats.html">
+
+← Back
+
+</a>
+
+</header>
+
+<div class="container">
+
+<div class="payment-card">
+
+<h2>Payment Details</h2>
+
+<div class="input-group">
+
+<label>Select Payment Method</label>
+
+<select id="paymentMethod">
+
+<option>M-Pesa</option>
+
+<option>Visa Card</option>
+
+<option>MasterCard</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Phone/Card Number</label>
+
+<input
+type="text"
+id="account"
+placeholder="Enter Phone or Card Number">
+
+</div>
+
+<div class="input-group">
+
+<label>Passenger Name</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Full Name">
+
+</div>
+<button class="pay-btn" id="payNow">
+    <i class="fa-solid fa-lock"></i> Pay Now
+</button>
+
+</div>
+
+<!-- Booking Summary -->
+
+<div class="summary">
+
+<h2>Booking Summary</h2>
+
+<p>
+<strong>Bus:</strong>
+<span>Luxury Express</span>
+</p>
+
+<p>
+<strong>Route:</strong>
+<span>Nairobi → Mombasa</span>
+</p>
+
+<p>
+<strong>Seat:</strong>
+<span id="seatDisplay">None</span>
+</p>
+
+<p>
+<strong>Amount:</strong>
+<span>KES 2,000</span>
+</p>
+
+<p>
+<strong>Status:</strong>
+<span style="color:green;">Pending Payment</span>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+// Display the selected seat
+const selectedSeat = localStorage.getItem("selectedSeat");
+
+if(selectedSeat){
+
+document.getElementById("seatDisplay").textContent = selectedSeat;
+
+}
+
+// Pay Now Button
+document.getElementById("payNow").addEventListener("click", function(){
+
+const paymentMethod = document.getElementById("paymentMethod").value;
+
+const account = document.getElementById("account").value.trim();
+
+const passengerName = document.getElementById("name").value.trim();
+
+if(account === "" || passengerName === ""){
+
+alert("Please complete all payment details.");
+
+return;
+
+}
+
+// Generate Booking ID
+const bookingID = "BK" + Math.floor(Math.random() * 900000 + 100000);
+
+// Save payment details
+const paymentDetails = {
+
+bookingID: bookingID,
+passenger: passengerName,
+seat: selectedSeat,
+bus: "Luxury Express",
+route: "Nairobi → Mombasa",
+amount: "KES 2,000",
+method: paymentMethod,
+status: "Paid"
+
+};
+
+localStorage.setItem("paymentDetails", JSON.stringify(paymentDetails));
+
+alert("Payment Successful!");
+
+window.location.href = "ticket.html";
+
+});
+
+</script>
+
+</body>
+</html>

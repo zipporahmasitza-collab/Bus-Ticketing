@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Select Your Seat | SwiftRide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6fb;
+}
+
+/* Header */
+
+header{
+background:#0B5ED7;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+header h2{
+font-size:28px;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+/* Container */
+
+.container{
+width:90%;
+max-width:1200px;
+margin:40px auto;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:40px;
+}
+
+/* Bus Layout */
+
+.bus{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.bus h2{
+text-align:center;
+margin-bottom:30px;
+color:#0B5ED7;
+}
+
+/* Driver */
+.driver{
+    width:120px;
+height:60px;
+background:#0B5ED7;
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0 auto 40px;
+border-radius:10px;
+font-weight:600;
+}
+
+/* Seats */
+
+.seats{
+display:grid;
+grid-template-columns:repeat(4,70px);
+justify-content:center;
+gap:18px 35px;
+}
+
+.seat{
+width:70px;
+height:70px;
+background:#28a745;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.seat:hover{
+transform:scale(1.08);
+}
+
+.seat.selected{
+background:#0B5ED7;
+}
+
+.seat.booked{
+background:#dc3545;
+cursor:not-allowed;
+}
+
+/* Summary */
+
+.summary{
+background:#fff;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+height:fit-content;
+}
+
+.summary h2{
+text-align:center;
+color:#0B5ED7;
+margin-bottom:20px;
+}
+
+.summary p{
+margin:15px 0;
+font-size:18px;
+}
+
+.summary span{
+font-weight:bold;
+color:#0B5ED7;
+}
+
+/* Legend */
+
+.legend{
+margin:25px 0;
+}
+
+.legend div{
+display:flex;
+align-items:center;
+margin-bottom:15px;
+}
+
+.box{
+width:25px;
+height:25px;
+border-radius:5px;
+margin-right:10px;
+}
+
+.available{
+background:#28a745;
+}
+
+.selected-box{
+background:#0B5ED7;
+}
+
+.booked-box{
+background:#dc3545;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:15px;
+background:#FFC107;
+border:none;
+border-radius:8px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#0B5ED7;
+color:#fff;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:500px){
+
+.seats{
+grid-template-columns:repeat(4,55px);
+gap:15px;
+}
+
+.seat{
+width:55px;
+height:55px;
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2><i class="fa-solid fa-chair"></i> Seat Selection</h2>
+
+<a href="buses.html">← Back</a>
+
+</header>
+
+<div class="container">
+
+<div class="bus">
+
+<h2>Luxury Express</h2>
+
+
+<div class="driver">
+
+Driver
+
+</div>
+
+<div class="seats">
+    <!-- Row A -->
+<div class="seat">A1</div>
+<div class="seat">A2</div>
+<div class="seat booked">A3</div>
+<div class="seat">A4</div>
+
+<!-- Row B -->
+<div class="seat">B1</div>
+<div class="seat">B2</div>
+<div class="seat">B3</div>
+<div class="seat booked">B4</div>
+
+<!-- Row C -->
+<div class="seat">C1</div>
+<div class="seat">C2</div>
+<div class="seat booked">C3</div>
+<div class="seat">C4</div>
+
+<!-- Row D -->
+<div class="seat">D1</div>
+<div class="seat">D2</div>
+<div class="seat">D3</div>
+<div class="seat">D4</div>
+
+<!-- Row E -->
+<div class="seat">E1</div>
+<div class="seat booked">E2</div>
+<div class="seat">E3</div>
+<div class="seat">E4</div>
+
+<!-- Row F -->
+<div class="seat">F1</div>
+<div class="seat">F2</div>
+<div class="seat">F3</div>
+<div class="seat booked">F4</div>
+
+<!-- Row G -->
+<div class="seat">G1</div>
+<div class="seat">G2</div>
+<div class="seat">G3</div>
+<div class="seat">G4</div>
+
+<!-- Row H -->
+<div class="seat booked">H1</div>
+<div class="seat">H2</div>
+<div class="seat">H3</div>
+<div class="seat">H4</div>
+
+</div>
+
+</div>
+
+<!-- Booking Summary -->
+
+<div class="summary">
+
+<h2>Booking Summary</h2>
+
+<p>
+Selected Seat:
+<span id="seatNumber">None</span>
+</p>
+
+<p>
+Route:
+<span>Nairobi → Mombasa</span>
+</p>
+
+<p>
+Bus:
+<span>VIP Coach
+</span>
+</p>
+
+<p>
+Price:
+<span>KES 1500</span>
+</p>
+
+<div class="legend">
+
+<div>
+<div class="box available"></div>
+Available
+</div>
+
+<div>
+<div class="box selected-box"></div>
+Selected
+</div>
+
+<div>
+<div class="box booked-box"></div>
+Booked
+</div>
+
+</div>
+
+<button id="continueBtn">
+
+Continue to Payment
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const seats = document.querySelectorAll(".seat:not(.booked)");
+const seatNumber = document.getElementById("seatNumber");
+
+let selectedSeat = "";
+
+seats.forEach(seat=>{
+
+seat.addEventListener("click",()=>{
+
+document.querySelectorAll(".seat.selected").forEach(s=>{
+
+s.classList.remove("selected");
+
+});
+
+seat.classList.add("selected");
+
+selectedSeat = seat.innerText;
+
+seatNumber.innerText = selectedSeat;
+
+localStorage.setItem("selectedSeat",selectedSeat);
+
+});
+
+});
+
+document.getElementById("continueBtn").addEventListener("click",()=>{
+
+if(selectedSeat===""){
+
+alert("Please select a seat first.");
+
+return;
+
+}
+
+window.location.href="payment.html";
+
+});
+
+</script>
+
+</body>
+
+</html>

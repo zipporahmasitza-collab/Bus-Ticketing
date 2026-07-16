@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Swift Booking System</title>
+
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<section class="contact">
+
+    <div class="contact-heading">
+        <h1>Contact Us</h1>
+        <p>We are here to help. Reach out to us for inquiries, bookings, or support.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>Get in Touch</h2>
+
+            <div class="info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Nairobi, Kenya</span>
+            </div>
+
+            <div class="info">
+                <i class="fas fa-phone"></i>
+                <span>+254 712 345 678</span>
+            </div>
+
+            <div class="info">
+                <i class="fas fa-envelope"></i>
+                <span>info@swiftbooking.com</span>
+            </div>
+
+            <div class="info">
+                <i class="fas fa-clock"></i>
+                <span>Mon - Sun : 6:00 AM - 10:00 PM</span>
+            </div>
+
+        </div>
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+.contact{
+    width:90%;
+    max-width:1100px;
+    margin:60px auto;
+}
+
+.contact-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.contact-heading h1{
+    font-size:40px;
+    color:#0d6efd;
+    margin-bottom:10px;
+}
+
+.contact-heading p{
+    color:#666;
+}
+
+.contact-container{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.contact-info{
+    flex:1;
+    background:#0d6efd;
+    color:#fff;
+    padding:40px;
+    border-radius:15px;
+}
+
+.contact-info h2{
+    margin-bottom:30px;
+}
+
+.info{
+    display:flex;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.info i{
+    width:50px;
+    height:50px;
+    background:#fff;
+    color:#0d6efd;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-right:15px;
+    font-size:20px;
+}
+
+.contact-form{
+    flex:2;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+    border-color:#0d6efd;
+}
+
+.contact-form button{
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.contact-form button:hover{
+    background:#0056b3;
+}
+
+@media(max-width:768px)
+
+  .contact-container{
+    flex-direction:column;
+}
+
+.contact-heading h1{
+    font-size:32px;
+}
+
+.contact-info,
+.contact-form{
+    width:100%;
+}
+
+</style>
+
+        <div class="contact-form">
+
+            <form action="#">
+
+                <input type="text" placeholder="Full Name" required>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="text" placeholder="Subject" required>
+
+                <textarea rows="6" placeholder="Write your message..." required></textarea>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
